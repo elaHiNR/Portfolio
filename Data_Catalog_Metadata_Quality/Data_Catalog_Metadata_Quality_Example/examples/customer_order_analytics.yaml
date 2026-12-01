@@ -1,0 +1,66 @@
+# Author: Helia Niroomand Rad (helia.n.rad@gmail.com)
+# Example 2: PII-Bearing Analytics Dataset with GDPR & Quality Controls
+data_product_id: customer.orders.fulfillment_events.v1
+name: Customer Order & Fulfillment Analytics Dataset
+domain: Omnichannel Order Operations
+
+owner:
+  role: Domain Data Owner
+  team: Omnichannel Operations & Fulfillment
+  market_scope:
+    - DE
+    - UK
+    - AU
+    - JP
+
+steward:
+  team: Privacy & Data Quality Stewards
+  contact: helia.n.rad@gmail.com
+
+catalog:
+  platform: Cloud Data Platform (Catalog / Warehouse)
+  catalog_tool_mapping:
+    - Collibra / DataHub / Dataplex compatible attributes
+  glossary_terms:
+    - Order ID
+    - Customer Pseudonym
+    - Fulfillment Status
+  upstream_sources:
+    - oms.order_events
+    - logistics.shipment_updates
+  retention_days: 730
+
+classification:
+  sensitivity_level: CONFIDENTIAL
+  validated: true
+  last_reviewed: "2026-11-20"
+
+gdpr_pii:
+  contains_pii: true
+  ropa_tracked: true
+  lawful_basis: CONTRACT_ART_6_1_B
+  pii_fields:
+    - field_name: customer_email_hash
+      pii_category: QUASI_IDENTIFIER
+      handling: HASHED_SALTED
+    - field_name: shipping_postal_code
+      pii_category: QUASI_IDENTIFIER
+      handling: ACCESS_CONTROLLED
+
+data_quality_rules:
+  - rule_id: DQ-ORD-001
+    dimension: COMPLETENESS
+    target_field: order_id
+    min_pass_rate: 1.0
+    severity: CRITICAL
+  - rule_id: DQ-ORD-002
+    dimension: VALIDITY
+    target_field: order_status
+    min_pass_rate: 0.998
+    severity: HIGH
+  - rule_id: DQ-ORD-003
+    dimension: FRESHNESS
+    target_field: event_timestamp
+    min_pass_rate: 0.99
+    max_age_hours: 6
+    severity: HIGH

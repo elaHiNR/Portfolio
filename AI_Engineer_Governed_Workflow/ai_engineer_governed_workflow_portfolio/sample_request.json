@@ -1,0 +1,16 @@
+{
+  "author": "Helia Niroomand Rad <helia.n.rad@gmail.com>",
+  "workflow_id": "wf-compliance-assistant-01",
+  "ai": {
+    "risk_tier": "high_risk",
+    "human_oversight": true
+  },
+  "data": {
+    "classification": "Confidential",
+    "contains_pii": true
+  },
+  "compliance": {
+    "legal_basis": "GDPR Art. 6(1)(f)"
+  },
+  "prompt": "Summarize EU AI Act risk classification criteria for internal architects."
+}

@@ -1,0 +1,32 @@
+{
+  "author": "Helia Niroomand Rad <helia.n.rad@gmail.com>",
+  "platform": "Microsoft Azure",
+  "controls": [
+    {
+      "id": "AZ-GOV-01",
+      "domain": "Information Classification & Purview",
+      "requirement": "Every dataset and AI artifact must carry a valid sensitivity label and owner.",
+      "frameworks": [
+        "ISO/IEC 42001",
+        "GDPR Art. 5/30"
+      ]
+    },
+    {
+      "id": "AZ-GOV-02",
+      "domain": "Network Isolation & Encryption",
+      "requirement": "Storage and AI endpoints enforce TLS 1.2+, customer/platform encryption, and private network access.",
+      "frameworks": [
+        "GDPR Art. 32",
+        "ISO/IEC 42001 Annex A"
+      ]
+    },
+    {
+      "id": "AZ-GOV-03",
+      "domain": "High-Risk AI Oversight & Auditability",
+      "requirement": "High-risk AI deployments require documented risk assessment, human oversight, and immutable audit logs.",
+      "frameworks": [
+        "EU AI Act Art. 9, 12, 14, 26"
+      ]
+    }
+  ]
+}
