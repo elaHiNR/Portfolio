@@ -1,0 +1,70 @@
+# Machine-Readable Data Contract Specification
+# Author: Dr. Helia Niroomand Rad <helia.n.rad@gmail.com>
+
+dataContractSpecification: 1.0.0
+id: urn:datacontract:credit-esg:portfolio-summary
+info:
+  title: Credit & ESG Portfolio Summary Data Product
+  version: 1.0.0
+  description: >
+    Curated Gold data product providing aggregated credit exposure and
+    probability-of-default metrics segmented by industry sector and ESG rating.
+  owner: Data & Analytics Platform Team
+  contact:
+    name: Dr. Helia Niroomand Rad
+    email: helia.n.rad@gmail.com
+
+servers:
+  production:
+    type: databricks
+    catalog: prod_credit_esg_dp
+    schema: gold
+    table: gold_portfolio_esg_summary
+
+models:
+  gold_portfolio_esg_summary:
+    description: Sector and ESG rating portfolio exposure summary
+    fields:
+      sector:
+        type: string
+        required: true
+        pii: false
+        description: Standardized industry classification of the counterparty
+      esg_rating:
+        type: string
+        required: true
+        pii: false
+        enum: [AAA, AA, A, BBB, BB, B, CCC]
+        description: Harmonized internal/external ESG rating grade
+      counterparty_count:
+        type: bigint
+        required: true
+        description: Distinct count of active counterparties
+      facility_count:
+        type: bigint
+        required: true
+        description: Total number of credit facilities
+      total_exposure_eur:
+        type: double
+        required: true
+        description: Total aggregated credit exposure in EUR
+      avg_probability_of_default:
+        type: double
+        required: true
+        description: Mean 12-month Probability of Default (PD)
+
+quality:
+  rules:
+    - name: non_negative_exposure
+      expression: "total_exposure_eur >= 0"
+      severity: error
+    - name: bounded_probability_of_default
+      expression: "avg_probability_of_default >= 0.0 AND avg_probability_of_default <= 1.0"
+      severity: error
+
+servicelevels:
+  availability:
+    percentage: 99.9%
+  freshness:
+    threshold: 24h
+    timestampField: refreshed_at_utc

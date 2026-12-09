@@ -1,0 +1,15 @@
+# Databricks Apps Runtime Configuration
+# Author: Dr. Helia Niroomand Rad <helia.n.rad@gmail.com>
+
+command:
+  - "streamlit"
+  - "run"
+  - "app.py"
+  - "--server.port=8000"
+  - "--server.address=0.0.0.0"
+
+env:
+  - name: DATA_PRODUCT_CATALOG
+    value: "prod_credit_esg_dp"
+  - name: DATA_PRODUCT_SCHEMA
+    value: "gold"

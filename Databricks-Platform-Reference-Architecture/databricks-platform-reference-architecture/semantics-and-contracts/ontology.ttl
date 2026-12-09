@@ -1,0 +1,57 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix fin:  <https://example.org/ontology/finance#> .
+@prefix esg:  <https://example.org/ontology/esg#> .
+
+# Domain Ontology: Credit Risk & ESG Data Product Semantics
+# Author: Dr. Helia Niroomand Rad <helia.n.rad@gmail.com>
+
+<https://example.org/ontology/credit-esg> a owl:Ontology ;
+    rdfs:label "Credit & ESG Domain Ontology" ;
+    rdfs:comment "Formal semantic vocabulary linking counterparties, credit facilities, sectors, and ESG ratings." .
+
+# Classes
+fin:Counterparty a owl:Class ;
+    rdfs:label "Counterparty" ;
+    rdfs:comment "Legal entity holding one or more credit exposures." .
+
+fin:CreditExposure a owl:Class ;
+    rdfs:label "Credit Exposure" ;
+    rdfs:comment "Financial credit facility or obligation subject to default risk." .
+
+fin:IndustrySector a owl:Class ;
+    rdfs:label "Industry Sector" ;
+    rdfs:comment "Standardized economic activity classification." .
+
+esg:ESGRating a owl:Class ;
+    rdfs:label "ESG Rating" ;
+    rdfs:comment "Environmental, Social, and Governance sustainability assessment grade." .
+
+# Object Properties
+fin:holdsExposure a owl:ObjectProperty ;
+    rdfs:domain fin:Counterparty ;
+    rdfs:range fin:CreditExposure ;
+    rdfs:label "holds exposure" .
+
+fin:belongsToSector a owl:ObjectProperty ;
+    rdfs:domain fin:Counterparty ;
+    rdfs:range fin:IndustrySector ;
+    rdfs:label "belongs to sector" .
+
+esg:hasESGRating a owl:ObjectProperty ;
+    rdfs:domain fin:Counterparty ;
+    rdfs:range esg:ESGRating ;
+    rdfs:label "has ESG rating" .
+
+# Datatype Properties
+fin:hasExposureAmount a owl:DatatypeProperty ;
+    rdfs:domain fin:CreditExposure ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has exposure amount (EUR)" .
+
+fin:hasProbabilityOfDefault a owl:DatatypeProperty ;
+    rdfs:domain fin:CreditExposure ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has probability of default" .

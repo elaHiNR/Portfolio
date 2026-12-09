@@ -1,0 +1,43 @@
+# Semantic Layer Definition for BI, AI/BI Dashboards & Self-Service Analytics
+# Author: Dr. Helia Niroomand Rad <helia.n.rad@gmail.com>
+
+semanticModel:
+  name: credit_esg_semantic_model
+  version: 1.0.0
+  owner: Dr. Helia Niroomand Rad <helia.n.rad@gmail.com>
+  ontology_reference: semantics-and-contracts/ontology.ttl
+
+  entities:
+    - name: PortfolioSummary
+      physical_table: prod_credit_esg_dp.gold.gold_portfolio_esg_summary
+      primary_key: [sector, esg_rating]
+
+  dimensions:
+    - name: IndustrySector
+      column: sector
+      ontology_class: fin:IndustrySector
+      description: Standardized economic sector of borrower entities
+
+    - name: ESGRatingGrade
+      column: esg_rating
+      ontology_class: esg:ESGRating
+      sort_order: [AAA, AA, A, BBB, BB, B, CCC]
+      description: Sustainability risk rating from AAA (lowest risk) to CCC (highest risk)
+
+  measures:
+    - name: TotalCreditExposureEUR
+      expression: SUM(total_exposure_eur)
+      format: "#,##0.00 EUR"
+      ontology_property: fin:hasExposureAmount
+      description: Total committed credit exposure in Euro
+
+    - name: WeightedAveragePD
+      expression: AVG(avg_probability_of_default)
+      format: "0.00%"
+      ontology_property: fin:hasProbabilityOfDefault
+      description: Average Probability of Default across selected segments
+
+    - name: ActiveCounterparties
+      expression: SUM(counterparty_count)
+      format: "#,##0"
+      description: Number of unique counterparties
